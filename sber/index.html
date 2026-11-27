@@ -28,17 +28,17 @@ h2 small{font:400 14px "SB Sans Text",system-ui,sans-serif;color:var(--mut)}
 .t{font-variant-numeric:tabular-nums;color:var(--mut);font-size:13px;margin-left:auto;align-self:center}
 </style></head><body><main>
 <h1>Умное кольцо · Октябрь и Башня Останкино</h1>
-<p class="sub">Октябрь — версия 41, 15 с. Башня — версия 13.3, 30 с. Видео без звука, закольцовано.</p>
+<p class="sub">Октябрь — версия 42, 15 с. Башня — версия 13.4, 30 с. Видео без звука, закольцовано.</p>
 
 <section data-player="oktyabr">
-<h2>Октябрь <small>3232×288 · 30 к/с · 15 с · версия 41</small></h2>
+<h2>Октябрь <small>3232×288 · 30 к/с · 15 с · версия 42</small></h2>
 <div class="stage wide"><video playsinline muted loop autoplay preload="auto"></video></div>
 <div class="ctl"></div>
-<p class="meta">Вариант B, 15 секунд: кадр с кольцом объединён с финальным пэкшотом, в конце «Сбер» текстом без логотипа, кольцо переезжает без остановки, за слоганом летят точки, график рассыпается в кольцо плавнее, в левом нижнем углу строка о рекламодателе. Клик по кадру — пауза; на узком экране ленту можно прокручивать вбок.</p>
+<p class="meta">Вариант B, 15 секунд: кадр с кольцом объединён с финальным пэкшотом; кольцо разворачивает текст полным оборотом, текст проявляется через искры, в конце кольцо распадается до шума. Перемотка — кнопками под видео; клавиши: пробел — пауза, ←/→ — секунда, «,» и «.» — 5 кадров.</p>
 </section>
 
 <section data-player="bashnya">
-<h2>Башня Останкино <small>532×880 · 30 к/с · версия 13.3</small></h2>
+<h2>Башня Останкино <small>532×880 · 30 к/с · версия 13.4</small></h2>
 <div class="bar">
   <div class="seg" data-k="view"><button data-v="zdanie" aria-pressed="true">На здании</button><button data-v="plosko">Плоско</button></div>
 </div>
@@ -50,10 +50,10 @@ h2 small{font:400 14px "SB Sans Text",system-ui,sans-serif;color:var(--mut)}
 <p style="margin:28px 0 0;text-align:center;color:#5d635b;font-size:12px;letter-spacing:.04em">GeoHax</p>
 </main>
 <script>
-const V='?v=41_13_3';
+const V='?v=42_13_4';
 const SRC={
- oktyabr:s=>'v/oktyabr_15s.mp4',
- bashnya:s=>s.view==='zdanie'?'v/bashnya_ulica.mp4':'v/bashnya.mp4',
+ oktyabr:s=>'v/oktyabr_v42.mp4',
+ bashnya:s=>s.view==='zdanie'?'v/bashnya_ulica_v13_4.mp4':'v/bashnya_v13_4.mp4',
  };
 document.querySelectorAll('[data-player]').forEach(sec=>{
   const id=sec.dataset.player, v=sec.querySelector('video:not([data-flat])'), fl=sec.querySelector('video[data-flat]'), stage=sec.querySelector('.stage'), ctl=sec.querySelector('.ctl');
@@ -65,6 +65,8 @@ document.querySelectorAll('[data-player]').forEach(sec=>{
   btn('⏯ Пауза',()=>{v.paused?v.play():v.pause()},'Пуск / пауза (пробел)');
   btn('◀ кадр',()=>{v.pause();v.currentTime=Math.max(0,v.currentTime-F)},'Кадр назад');
   btn('кадр ▶',()=>{v.pause();v.currentTime=Math.min(v.duration,v.currentTime+F)},'Кадр вперёд');
+  const jmp=d=>{v.pause();v.currentTime=Math.min(Math.max(0,v.currentTime+d),v.duration-0.001)};
+  btn('−1 с',()=>jmp(-1),'Секунда назад (←)'); btn('−5 кадров',()=>jmp(-5*F),'5 кадров назад (,)'); btn('+5 кадров',()=>jmp(5*F),'5 кадров вперёд (.)'); btn('+1 с',()=>jmp(1),'Секунда вперёд (→)');
   const sl=btn('0,5×',()=>{v.playbackRate=v.playbackRate===1?0.5:1;sl.setAttribute('aria-pressed',v.playbackRate!==1)},'Скорость 0,5×');
   btn('⛶ Во весь экран',()=>{(stage.requestFullscreen||stage.webkitRequestFullscreen||v.webkitEnterFullscreen).call(stage.requestFullscreen?stage:v)},'Полный экран');
   const tm=document.createElement('span');tm.className='t';ctl.appendChild(tm);
@@ -73,6 +75,7 @@ document.querySelectorAll('[data-player]').forEach(sec=>{
   load(false);
 });
 document.addEventListener('keydown',e=>{const v=[...document.querySelectorAll('video')].find(x=>{const r=x.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0});if(!v)return;
-  if(e.key===' '){e.preventDefault();v.paused?v.play():v.pause()} if(e.key==='ArrowRight'){v.pause();v.currentTime+=1/30} if(e.key==='ArrowLeft'){v.pause();v.currentTime-=1/30}});
+  if(e.key===' '){e.preventDefault();v.paused?v.play():v.pause()} const J=d=>{e.preventDefault();v.pause();v.currentTime=Math.min(Math.max(0,v.currentTime+d),v.duration-0.001)};
+  if(e.key==='ArrowRight')J(1); if(e.key==='ArrowLeft')J(-1); if(e.key==='.'||e.key==='ю'||e.code==='Period')J(5/30); if(e.key===','||e.key==='б'||e.code==='Comma')J(-5/30);});
 </script>
 </body></html>
