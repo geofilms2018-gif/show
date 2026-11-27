@@ -28,7 +28,7 @@ h2 small{font:400 14px "SB Sans Text",system-ui,sans-serif;color:var(--mut)}
 .t{font-variant-numeric:tabular-nums;color:var(--mut);font-size:13px;margin-left:auto;align-self:center}
 </style></head><body><main>
 <h1>Умное кольцо · Октябрь и Башня Останкино</h1>
-<p class="sub">Октябрь — версия 43, 15 с. Башня — версия 13.11, 30 с. Видео без звука, закольцовано.</p>
+<p class="sub">Октябрь — версия 43, 15 с. Башня — версия 13.12, 30 с. Видео без звука, закольцовано.</p>
 
 <section data-player="oktyabr">
 <h2>Октябрь <small>3232×288 · 30 к/с · 15 с · версия 43</small></h2>
@@ -38,7 +38,7 @@ h2 small{font:400 14px "SB Sans Text",system-ui,sans-serif;color:var(--mut)}
 </section>
 
 <section data-player="bashnya">
-<h2>Башня Останкино <small>532×880 · 30 к/с · версия 13.11</small></h2>
+<h2>Башня Останкино <small>532×880 · 30 к/с · версия 13.12</small></h2>
 <div class="bar">
   <div class="seg" data-k="view"><button data-v="zdanie" aria-pressed="true">На здании</button><button data-v="plosko">Плоско</button></div>
 </div>
@@ -50,10 +50,10 @@ h2 small{font:400 14px "SB Sans Text",system-ui,sans-serif;color:var(--mut)}
 <p style="margin:28px 0 0;text-align:center;color:#5d635b;font-size:12px;letter-spacing:.04em">GeoHax</p>
 </main>
 <script>
-const V='?v=43_13_11';
+const V='?v=43_13_12';
 const SRC={
  oktyabr:s=>'v/oktyabr_v43.mp4',
- bashnya:s=>s.view==='zdanie'?'v/bashnya_ulica_v13_11.mp4':'v/bashnya_v13_11.mp4',
+ bashnya:s=>s.view==='zdanie'?'v/bashnya_ulica_v13_12.mp4':'v/bashnya_v13_12.mp4',
  };
 document.querySelectorAll('[data-player]').forEach(sec=>{
   const id=sec.dataset.player, v=sec.querySelector('video:not([data-flat])'), fl=sec.querySelector('video[data-flat]'), stage=sec.querySelector('.stage'), ctl=sec.querySelector('.ctl');
