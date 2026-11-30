@@ -37,16 +37,34 @@ h2 small{font:400 14px "SB Sans Text",system-ui,sans-serif;color:var(--mut)}
 <p class="meta">Вариант B, 15 секунд: кадр с кольцом объединён с финальным пэкшотом; кольцо разворачивает текст полным оборотом, текст проявляется через искры, в конце кольцо распадается до шума. Перемотка — кнопками под видео; клавиши: пробел — пауза, ←/→ — секунда, «,» и «.» — 5 кадров.</p>
 </section>
 
-<section data-player="bashnya">
+<section data-bash>
 <h2>Башня Останкино — предмастер <small>532×880 · 30 к/с · 30 с · версия 16.4</small></h2>
-<div class="bar">
-  <div class="seg" data-k="view"><button data-v="plosko" aria-pressed="true">Плоско</button><button data-v="zdanie">На здании</button></div>
-  <div class="seg" data-k="cvet"><button data-v="1" aria-pressed="true">Зелёный</button><button data-v="2">Белый</button><button data-v="3">Комбо</button></div>
-</div>
-<div class="stage"><video playsinline muted loop autoplay preload="auto" controls></video></div>
+<div class="bar"><div class="seg" data-k="cvet"><button data-v="1" aria-pressed="true">Зелёный</button><button data-v="2">Белый</button><button data-v="3">Комбо</button></div></div>
+<div class="stage"><video data-m playsinline muted loop preload="auto"></video></div>
+<p class="meta">Файл для экрана: верхний экран 432×450 над нижним 532×430, как на стволе.</p>
+<div class="stage" style="margin-top:10px"><video data-u playsinline muted loop preload="auto" src="v/bashnya_ulica_v16_4.mp4?v=16_4"></video></div>
 <div class="ctl"></div>
-<p class="meta">Плоско — файл для экрана: верхний экран 432×450 над нижним 532×430, как на стволе. На здании — вид башни с улицы (зелёный вариант). Цвет: зелёный, белый, комбо.</p>
+<p class="meta">Макет на башне — вид с улицы (зелёный вариант). Оба ролика идут синхронно: пауза и перемотка действуют на оба.</p>
 </section>
+<script>
+(()=>{const sec=document.querySelector('[data-bash]'),m=sec.querySelector('[data-m]'),u=sec.querySelector('[data-u]'),ctl=sec.querySelector('.ctl'),vs=[m,u],F=1/30;
+const src=c=>'v/bashnya_v16_4_'+c+'.mp4?v=16_4'; m.src=src(1);
+const all=f=>vs.forEach(f), seek=t=>{const d=m.duration||30;t=((t%d)+d)%d;all(v=>v.currentTime=t)};
+const play=()=>{u.currentTime=m.currentTime;all(v=>v.play().catch(()=>{}))}, pause=()=>all(v=>v.pause());
+sec.querySelector('[data-k=cvet]').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const t=u.currentTime,p=!u.paused; m.src=src(b.dataset.v); m.addEventListener('loadedmetadata',()=>{m.currentTime=u.currentTime;if(p)m.play().catch(()=>{});},{once:true});});
+setInterval(()=>{if(m.paused||m.readyState<2)return;const dt=u.currentTime-m.currentTime;if(Math.abs(dt)>0.06&&Math.abs(dt)<(m.duration||30)-1)u.currentTime=m.currentTime;},400);
+const btn=(t,f,ti)=>{const b=document.createElement('button');b.textContent=t;b.title=ti||t;b.onclick=f;ctl.appendChild(b);return b};
+btn('⏯ Пауза',()=>m.paused?play():pause(),'Пуск / пауза обоих');
+btn('◀ кадр',()=>{pause();seek(m.currentTime-F)}); btn('кадр ▶',()=>{pause();seek(m.currentTime+F)});
+btn('−1 с',()=>{pause();seek(m.currentTime-1)}); btn('+1 с',()=>{pause();seek(m.currentTime+1)}); btn('⏮ С начала',()=>{seek(0);play()});
+const sl=btn('0,5×',()=>{const r=m.playbackRate===1?0.5:1;all(v=>v.playbackRate=r);sl.setAttribute('aria-pressed',r!==1)},'Скорость 0,5×');
+const tm=document.createElement('span');tm.className='t';ctl.appendChild(tm);
+m.addEventListener('timeupdate',()=>tm.textContent=m.currentTime.toFixed(2)+' / '+(m.duration||0).toFixed(2)+' с · кадр '+Math.round(m.currentTime*30));
+vs.forEach(v=>v.addEventListener('click',()=>m.paused?play():pause()));
+Promise.all(vs.map(v=>v.readyState>=3?0:new Promise(r=>v.addEventListener('canplay',r,{once:true})))).then(()=>{seek(0);play()});})();
+</script>
 
 <p style="margin:28px 0 0;text-align:center;color:#5d635b;font-size:12px;letter-spacing:.04em">GeoHax</p>
 </main>
@@ -54,7 +72,6 @@ h2 small{font:400 14px "SB Sans Text",system-ui,sans-serif;color:var(--mut)}
 const V='?v=43_13_12';
 const SRC={
  oktyabr:s=>'v/oktyabr_v43.mp4',
- bashnya:s=>s.view==='zdanie'?'v/bashnya_ulica_v16_4.mp4':'v/bashnya_v16_4_'+s.cvet+'.mp4',
  };
 document.querySelectorAll('[data-player]').forEach(sec=>{
   const id=sec.dataset.player, v=sec.querySelector('video:not([data-flat])'), fl=sec.querySelector('video[data-flat]'), stage=sec.querySelector('.stage'), ctl=sec.querySelector('.ctl');
