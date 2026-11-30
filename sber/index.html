@@ -37,65 +37,16 @@ h2 small{font:400 14px "SB Sans Text",system-ui,sans-serif;color:var(--mut)}
 <p class="meta">Вариант B, 15 секунд: кадр с кольцом объединён с финальным пэкшотом; кольцо разворачивает текст полным оборотом, текст проявляется через искры, в конце кольцо распадается до шума. Перемотка — кнопками под видео; клавиши: пробел — пауза, ←/→ — секунда, «,» и «.» — 5 кадров.</p>
 </section>
 
-<style>
-.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px;align-items:stretch}
-@media(max-width:820px){.pair{grid-template-columns:1fr}}
-.pair figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
-.pair figcaption{color:var(--mut);font-size:13px}
-.pair .stage{flex:1}
-.pair video{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;background:#000}
-/* один цвет из файла 3 цветов (1620×928 = 3 колонки по 540): обрезаем рамкой 1/3 ширины */
-.crop{position:relative;overflow:hidden;width:100%;aspect-ratio:540/928;max-height:72vh;margin:0 auto}
-.crop video{position:absolute;top:0;left:0;width:300%;max-height:none;height:100%;object-fit:fill}
-.crop[data-c="1"] video{left:-100%} .crop[data-c="2"] video{left:-200%}
-.crop.all{aspect-ratio:1620/928} .crop.all video{width:100%;left:0}
-</style>
-
-<section data-pair="bashnya">
-<h2>Башня Останкино — предмастер · оригинал и макет на башне <small>532×880 · 30 к/с · 30 с · версия 16.4</small></h2>
+<section data-player="bashnya">
+<h2>Башня Останкино — предмастер <small>532×880 · 30 к/с · 30 с · версия 16.4</small></h2>
 <div class="bar">
-  <div class="seg" data-k="cvet"><button data-v="all" aria-pressed="true">Все 3</button><button data-v="0">Зелёный</button><button data-v="1">Белый</button><button data-v="2">Комбо</button></div>
+  <div class="seg" data-k="view"><button data-v="plosko" aria-pressed="true">Плоско</button><button data-v="zdanie">На здании</button></div>
+  <div class="seg" data-k="cvet"><button data-v="1" aria-pressed="true">Зелёный</button><button data-v="2">Белый</button><button data-v="3">Комбо</button></div>
 </div>
-<div class="pair">
-  <figure><div class="stage"><div class="crop all"><video data-src="v/bashnya_3cveta_v16_4.mp4" playsinline muted loop preload="auto"></video></div></div>
-    <figcaption>Оригинал — файл для экрана (верх 432×450, низ 532×430)</figcaption></figure>
-  <figure><div class="stage"><video data-src="v/bashnya_ulica_v16_4.mp4" playsinline muted loop preload="auto"></video></div>
-    <figcaption>Макет на башне — вид с улицы (зелёный вариант)</figcaption></figure>
-</div>
+<div class="stage"><video playsinline muted loop autoplay preload="auto" controls></video></div>
 <div class="ctl"></div>
-<p class="meta">Оба ролика идут синхронно: пауза, кадры и перемотка действуют на оба сразу. Цвет переключает только оригинал.</p>
+<p class="meta">Плоско — файл для экрана: верхний экран 432×450 над нижним 532×430, как на стволе. На здании — вид башни с улицы (зелёный вариант). Цвет: зелёный, белый, комбо.</p>
 </section>
-
-<script>
-(()=>{const VER='?v=16_4';
-document.querySelectorAll('[data-pair]').forEach(sec=>{
-  const vs=[...sec.querySelectorAll('video')], m=vs[0], crop=sec.querySelector('.crop'), ctl=sec.querySelector('.ctl'), F=1/30;
-  vs.forEach(v=>v.src=v.dataset.src+VER);
-  // цвет: обрезка без перезагрузки — синхрон не теряется
-  sec.querySelector('[data-k="cvet"]').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-    b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-    crop.classList.toggle('all',b.dataset.v==='all'); crop.dataset.c=b.dataset.v;});
-  const all=f=>vs.forEach(f);
-  const seek=t=>{const d=m.duration||30;t=((t%d)+d)%d;all(v=>v.currentTime=t)};
-  const play=()=>{seek(m.currentTime);all(v=>v.play().catch(()=>{}))}, pause=()=>all(v=>v.pause());
-  const jmp=d=>{pause();seek(m.currentTime+d)};
-  // мягкая подстройка ведомого к ведущему (оригиналу)
-  setInterval(()=>{if(m.paused)return;vs.slice(1).forEach(v=>{const dt=v.currentTime-m.currentTime;if(Math.abs(dt)>0.08&&Math.abs(dt)<(m.duration||30)-1)v.currentTime=m.currentTime;})},500);
-  m.addEventListener('seeked',()=>{}); // на зацикливании браузер сам ставит 0 обоим
-  const btn=(t,f,ti)=>{const b=document.createElement('button');b.textContent=t;b.title=ti||t;b.onclick=f;ctl.appendChild(b);return b};
-  btn('⏯ Пауза',()=>m.paused?play():pause(),'Пуск / пауза обоих (пробел)');
-  btn('◀ кадр',()=>jmp(-F)); btn('кадр ▶',()=>jmp(F));
-  btn('−1 с',()=>jmp(-1)); btn('+1 с',()=>jmp(1));
-  btn('⏮ С начала',()=>{seek(0);play()});
-  const sl=btn('0,5×',()=>{const r=m.playbackRate===1?0.5:1;all(v=>v.playbackRate=r);sl.setAttribute('aria-pressed',r!==1)},'Скорость 0,5× обоих');
-  btn('⛶ Во весь экран',()=>{const p=sec.querySelector('.pair');(p.requestFullscreen||p.webkitRequestFullscreen).call(p)});
-  const tm=document.createElement('span');tm.className='t';ctl.appendChild(tm);
-  m.addEventListener('timeupdate',()=>tm.textContent=m.currentTime.toFixed(2)+' / '+(m.duration||0).toFixed(2)+' с · кадр '+Math.round(m.currentTime*30));
-  vs.forEach(v=>v.addEventListener('click',()=>m.paused?play():pause()));
-  // старт обоих одновременно, когда оба готовы
-  Promise.all(vs.map(v=>v.readyState>=3?0:new Promise(r=>v.addEventListener('canplay',r,{once:true})))).then(play);
-});})();
-</script>
 
 <p style="margin:28px 0 0;text-align:center;color:#5d635b;font-size:12px;letter-spacing:.04em">GeoHax</p>
 </main>
@@ -103,6 +54,7 @@ document.querySelectorAll('[data-pair]').forEach(sec=>{
 const V='?v=43_13_12';
 const SRC={
  oktyabr:s=>'v/oktyabr_v43.mp4',
+ bashnya:s=>s.view==='zdanie'?'v/bashnya_ulica_v16_4.mp4':'v/bashnya_v16_4_'+s.cvet+'.mp4',
  };
 document.querySelectorAll('[data-player]').forEach(sec=>{
   const id=sec.dataset.player, v=sec.querySelector('video:not([data-flat])'), fl=sec.querySelector('video[data-flat]'), stage=sec.querySelector('.stage'), ctl=sec.querySelector('.ctl');
