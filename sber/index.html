@@ -28,7 +28,7 @@ h2 small{font:400 14px "SB Sans Text",system-ui,sans-serif;color:var(--mut)}
 .t{font-variant-numeric:tabular-nums;color:var(--mut);font-size:13px;margin-left:auto;align-self:center}
 </style></head><body><main>
 <h1>Умное кольцо · Октябрь и Башня Останкино</h1>
-<p class="sub">Октябрь — версия 43, 15 с. Башня Останкино — предмастер, версия 16, 30 с. Видео без звука, закольцовано.</p>
+<p class="sub">Октябрь — версия 43, 15 с. Башня Останкино — предмастер, версия 16.1, 30 с. Видео без звука, закольцовано.</p>
 
 <section data-player="oktyabr">
 <h2>Октябрь <small>3232×288 · 30 к/с · 15 с · версия 43</small></h2>
@@ -38,7 +38,7 @@ h2 small{font:400 14px "SB Sans Text",system-ui,sans-serif;color:var(--mut)}
 </section>
 
 <section data-player="bashnya">
-<h2>Башня Останкино — предмастер <small>532×880 · 30 к/с · 30 с · версия 16</small></h2>
+<h2>Башня Останкино — предмастер <small>532×880 · 30 к/с · 30 с · версия 16.1</small></h2>
 <h3 style="margin:10px 0 6px;font-weight:500">3 цвета: зелёный · белый · комбо</h3>
 <div class="stage"><video playsinline muted loop autoplay preload="auto" controls></video></div>
 <div class="ctl"></div>
@@ -58,8 +58,8 @@ h2 small{font:400 14px "SB Sans Text",system-ui,sans-serif;color:var(--mut)}
 const V='?v=43_13_12';
 const SRC={
  oktyabr:s=>'v/oktyabr_v43.mp4',
- bashnya:s=>'v/bashnya_3cveta_v16.mp4',
- bashnya_ulica:s=>'v/bashnya_ulica_v16.mp4',
+ bashnya:s=>'v/bashnya_3cveta_v16_1.mp4',
+ bashnya_ulica:s=>'v/bashnya_ulica_v16_1.mp4',
  };
 document.querySelectorAll('[data-player]').forEach(sec=>{
   const id=sec.dataset.player, v=sec.querySelector('video:not([data-flat])'), fl=sec.querySelector('video[data-flat]'), stage=sec.querySelector('.stage'), ctl=sec.querySelector('.ctl');
