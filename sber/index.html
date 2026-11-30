@@ -55,7 +55,7 @@ sec.querySelector('[data-k=cvet]').addEventListener('click',e=>{const b=e.target
   b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   const t=u.currentTime,p=!u.paused; m.src=src(b.dataset.v); m.addEventListener('loadedmetadata',()=>{m.currentTime=u.currentTime;if(p)m.play().catch(()=>{});},{once:true});});
 m.addEventListener('seeked',()=>{u.currentTime=m.currentTime});m.addEventListener('play',()=>{u.currentTime=m.currentTime;u.play().catch(()=>{})});m.addEventListener('pause',()=>u.pause());m.addEventListener('ratechange',()=>u.playbackRate=m.playbackRate);
-setInterval(()=>{if(m.paused||m.readyState<2)return;const dt=u.currentTime-m.currentTime;if(Math.abs(dt)>0.06&&Math.abs(dt)<(m.duration||30)-1)u.currentTime=m.currentTime;},400);
+setInterval(()=>{if(m.paused||m.readyState<2||u.seeking)return;const D=m.duration||30;let dt=u.currentTime-m.currentTime;if(dt>D/2)dt-=D;if(dt<-D/2)dt+=D;if(Math.abs(dt)>0.6){u.currentTime=m.currentTime;u.playbackRate=m.playbackRate;return}u.playbackRate=m.playbackRate*Math.min(1.25,Math.max(0.8,1-dt*1.5));},200);
 const btn=(t,f,ti)=>{const b=document.createElement('button');b.textContent=t;b.title=ti||t;b.onclick=f;ctl.appendChild(b);return b};
 btn('⏯ Пауза',()=>m.paused?play():pause(),'Пуск / пауза обоих');
 btn('◀ кадр',()=>{pause();seek(m.currentTime-F)}); btn('кадр ▶',()=>{pause();seek(m.currentTime+F)});
