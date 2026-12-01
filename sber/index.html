@@ -37,6 +37,12 @@ h2 small{font:400 14px "SB Sans Text",system-ui,sans-serif;color:var(--mut)}
 <div class="ctl"></div>
 </section>
 
+<section data-mm data-fps="30" data-nf="900">
+<h2>Башня Останкино — на здании</h2>
+<div class="stage"><video data-src="v/master/Bashnya_maket.mp4" playsinline muted loop preload="metadata"></video></div>
+<div class="ctl"></div>
+</section>
+
 <section data-mm data-fps="30" data-nf="900" data-typ>
 <h2>Башня Останкино</h2>
 <div class="bar"><div class="seg"><button data-v="1" aria-pressed="true">Без затемнения</button><button data-v="2" aria-pressed="false">Появление</button><button data-v="3" aria-pressed="false">Затухание</button></div></div>
@@ -44,11 +50,6 @@ h2 small{font:400 14px "SB Sans Text",system-ui,sans-serif;color:var(--mut)}
 <div class="ctl"></div>
 </section>
 
-<section data-mm data-fps="30" data-nf="900">
-<h2>Башня Останкино — на здании</h2>
-<div class="stage"><video data-src="v/master/Bashnya_maket.mp4" playsinline muted loop preload="metadata"></video></div>
-<div class="ctl"></div>
-</section>
 
 <section data-mm data-fps="25" data-nf="500">
 <h2>Лужники</h2>
@@ -65,7 +66,7 @@ h2 small{font:400 14px "SB Sans Text",system-ui,sans-serif;color:var(--mut)}
 <p style="margin:28px 0 0;text-align:center;color:#5d635b;font-size:12px;letter-spacing:.04em">GeoHax</p>
 </main>
 <script>
-(()=>{const VQ='?v=fin2';
+(()=>{const VQ='?v=b179e';
 document.querySelectorAll('section[data-mm]').forEach(sec=>{const v=sec.querySelector('video'),ctl=sec.querySelector('.ctl'),FPS=+sec.dataset.fps,F=1/FPS,NF=+sec.dataset.nf,stage=sec.querySelector('.stage');
   const ld=()=>{if(!v.getAttribute('src'))v.src=v.dataset.src+VQ};
   const set=s=>{ld();v.currentTime=Math.min(Math.max(0,s),(v.duration||NF/FPS)-0.001)};
