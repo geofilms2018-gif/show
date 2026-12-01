@@ -66,7 +66,7 @@ h2 small{font:400 14px "SB Sans Text",system-ui,sans-serif;color:var(--mut)}
 <p style="margin:28px 0 0;text-align:center;color:#5d635b;font-size:12px;letter-spacing:.04em">GeoHax</p>
 </main>
 <script>
-(()=>{const VQ='?v=o67b';
+(()=>{const VQ='?v=o67c';
 document.querySelectorAll('section[data-mm]').forEach(sec=>{const v=sec.querySelector('video'),ctl=sec.querySelector('.ctl'),FPS=+sec.dataset.fps,F=1/FPS,NF=+sec.dataset.nf,stage=sec.querySelector('.stage');
   const ld=()=>{if(!v.getAttribute('src'))v.src=v.dataset.src+VQ};
   const set=s=>{ld();v.currentTime=Math.min(Math.max(0,s),(v.duration||NF/FPS)-0.001)};
