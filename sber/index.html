@@ -104,7 +104,7 @@ Promise.all(vs.map(v=>v.readyState>=3?0:new Promise(r=>v.addEventListener('canpl
 </script>
 
 <script>
-(()=>{const VQ='?v=m0112';
+(()=>{const VQ='?v=m0112b';
 document.querySelectorAll('section[data-mm]').forEach(sec=>{const v=sec.querySelector('video'),ctl=sec.querySelector('.ctl'),F=1/(+sec.dataset.fps),stage=sec.querySelector('.stage');
   const ld=()=>{if(!v.getAttribute('src'))v.src=v.dataset.src+VQ};
   const go=d=>{ld();v.pause();v.currentTime=Math.min(Math.max(0,v.currentTime+d),(v.duration||999)-0.001)};
