@@ -1,6 +1,6 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
-<title>Умное кольцо · мастера</title>
+<title>Умное кольцо</title>
 <style>
 @font-face{font-family:"SB Sans Display";src:url(f/sbd-600.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"SB Sans Text";src:url(f/sbt-400.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -29,39 +29,35 @@ h2 small{font:400 14px "SB Sans Text",system-ui,sans-serif;color:var(--mut)}
 .tl{display:flex;align-items:center;gap:10px;margin:10px 0 4px}
 .tl input[type=range]{flex:1;accent-color:var(--acc);height:26px;cursor:pointer}
 </style></head><body><main>
-<h1>Умное кольцо · мастера</h1>
-<p class="sub">Октябрь, Башня Останкино и крыша «Лужники» — финальные файлы для экранов. Видео без звука, закольцованы. Под каждым видео — ползунок перемотки и покадровые кнопки.</p>
+<h1>Умное кольцо</h1>
 
 <section data-mm data-fps="30" data-nf="450">
-<h2>Октябрь <small>3232×288 · 30 к/с · 15 с</small></h2>
+<h2>Октябрь</h2>
 <div class="stage wide"><video data-src="v/master/Sber_Oktyabr_3232x288_30fps_15s.mp4" playsinline muted loop preload="metadata"></video></div>
 <div class="ctl"></div>
-<p class="meta">Sber_Oktyabr_3232x288_30fps_15s.mp4</p>
 </section>
 
 <section data-mm data-fps="30" data-nf="900" data-typ>
-<h2>Башня Останкино <small>532×880 · 30 к/с · 30 с · 3 файла по ТТ</small></h2>
-<div class="bar"><div class="seg"><button data-v="1" aria-pressed="true">Тип 1 · ровная яркость</button><button data-v="2" aria-pressed="false">Тип 2 · появление из чёрного 5 с</button><button data-v="3" aria-pressed="false">Тип 3 · уход в чёрный 5 с</button></div></div>
+<h2>Башня Останкино</h2>
+<div class="bar"><div class="seg"><button data-v="1" aria-pressed="true">Без затемнения</button><button data-v="2" aria-pressed="false">Появление</button><button data-v="3" aria-pressed="false">Затухание</button></div></div>
 <div class="stage"><video data-src="v/master/Bashnya_532x880_30s_1.mp4" playsinline muted loop preload="metadata"></video></div>
 <div class="ctl"></div>
-<p class="meta">Bashnya_532x880_30s_1.mp4 / _2 / _3 — один ролик, отличаются только яркостью начала и конца. Верхний экран 432×450 над нижним 532×430.</p>
 </section>
 
 <section data-mm data-fps="30" data-nf="900">
-<h2>Башня Останкино — на здании <small>макет, тип 1</small></h2>
+<h2>Башня Останкино — на здании</h2>
 <div class="stage"><video data-src="v/master/Bashnya_maket.mp4" playsinline muted loop preload="metadata"></video></div>
 <div class="ctl"></div>
 </section>
 
 <section data-mm data-fps="25" data-nf="500">
-<h2>Крыша «Лужники» <small>2416×162 · 25 к/с · 20 с · бесшовная петля</small></h2>
+<h2>Лужники</h2>
 <div class="stage wide"><video data-src="v/master/Luzhniki_2416x162_20s.mp4" playsinline muted loop preload="metadata"></video></div>
 <div class="ctl"></div>
-<p class="meta">Luzhniki_2416x162_20s.mp4</p>
 </section>
 
 <section data-mm data-fps="25" data-nf="500">
-<h2>Крыша «Лужники» — на здании <small>макет</small></h2>
+<h2>Лужники — на здании</h2>
 <div class="stage"><video data-src="v/master/Luzhniki_maket.mp4" playsinline muted loop preload="metadata"></video></div>
 <div class="ctl"></div>
 </section>
@@ -69,7 +65,7 @@ h2 small{font:400 14px "SB Sans Text",system-ui,sans-serif;color:var(--mut)}
 <p style="margin:28px 0 0;text-align:center;color:#5d635b;font-size:12px;letter-spacing:.04em">GeoHax</p>
 </main>
 <script>
-(()=>{const VQ='?v=m0112c';
+(()=>{const VQ='?v=m0112d';
 document.querySelectorAll('section[data-mm]').forEach(sec=>{const v=sec.querySelector('video'),ctl=sec.querySelector('.ctl'),FPS=+sec.dataset.fps,F=1/FPS,NF=+sec.dataset.nf,stage=sec.querySelector('.stage');
   const ld=()=>{if(!v.getAttribute('src'))v.src=v.dataset.src+VQ};
   const set=s=>{ld();v.currentTime=Math.min(Math.max(0,s),(v.duration||NF/FPS)-0.001)};
