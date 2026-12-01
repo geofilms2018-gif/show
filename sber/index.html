@@ -1,6 +1,6 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
-<title>Умное кольцо · Октябрь и Башня</title>
+<title>Умное кольцо · мастера</title>
 <style>
 @font-face{font-family:"SB Sans Display";src:url(f/sbd-600.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"SB Sans Text";src:url(f/sbt-400.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -27,8 +27,44 @@ h2 small{font:400 14px "SB Sans Text",system-ui,sans-serif;color:var(--mut)}
 .meta{color:var(--mut);font-size:13px;margin:8px 0 0}
 .t{font-variant-numeric:tabular-nums;color:var(--mut);font-size:13px;margin-left:auto;align-self:center}
 </style></head><body><main>
-<h1>Умное кольцо · Октябрь и Башня Останкино</h1>
-<p class="sub">Октябрь — версия 43, 15 с. Башня Останкино — предмастер, версия 16.5, 30 с. Видео без звука, закольцовано.</p>
+<h1>Умное кольцо · мастера</h1>
+<p class="sub">Октябрь, Башня Останкино и крыша «Лужники» — финальные файлы для экранов. Видео без звука, закольцованы.</p>
+
+<section data-mm data-fps="30">
+<h2>Октябрь <small>3232×288 · 30 к/с · 15 с</small></h2>
+<div class="stage wide"><video data-src="v/master/Sber_Oktyabr_3232x288_30fps_15s.mp4" playsinline muted loop preload="metadata"></video></div>
+<div class="ctl"></div>
+<p class="meta">Sber_Oktyabr_3232x288_30fps_15s.mp4</p>
+</section>
+
+<section data-mm data-fps="30" data-typ>
+<h2>Башня Останкино <small>532×880 · 30 к/с · 30 с · 3 файла</small></h2>
+<div class="bar"><div class="seg"><button data-v="1" aria-pressed="true">Тип 1 · ровная яркость</button><button data-v="2" aria-pressed="false">Тип 2 · появление из чёрного 5 с</button><button data-v="3" aria-pressed="false">Тип 3 · уход в чёрный 5 с</button></div></div>
+<div class="stage"><video data-src="v/master/Bashnya_532x880_30s_1.mp4" playsinline muted loop preload="metadata"></video></div>
+<div class="ctl"></div>
+<p class="meta">Bashnya_532x880_30s_1.mp4 / _2 / _3 — верхний экран 432×450 над нижним 532×430.</p>
+</section>
+
+<section data-mm data-fps="30">
+<h2>Башня Останкино — на здании <small>макет, тип 1</small></h2>
+<div class="stage"><video data-src="v/master/Bashnya_maket.mp4" playsinline muted loop preload="metadata"></video></div>
+<div class="ctl"></div>
+</section>
+
+<section data-mm data-fps="25">
+<h2>Крыша «Лужники» <small>2416×162 · 25 к/с · 20 с · бесшовная петля</small></h2>
+<div class="stage wide"><video data-src="v/master/Luzhniki_2416x162_20s.mp4" playsinline muted loop preload="metadata"></video></div>
+<div class="ctl"></div>
+<p class="meta">Luzhniki_2416x162_20s.mp4</p>
+</section>
+
+<section data-mm data-fps="25">
+<h2>Крыша «Лужники» — на здании <small>макет</small></h2>
+<div class="stage"><video data-src="v/master/Luzhniki_maket.mp4" playsinline muted loop preload="metadata"></video></div>
+<div class="ctl"></div>
+</section>
+
+<h2 style="margin:34px 0 14px;color:var(--mut)">Ранее показанные версии</h2>
 
 <section data-player="oktyabr">
 <h2>Октябрь <small>3232×288 · 30 к/с · 15 с · версия 43</small></h2>
@@ -67,6 +103,25 @@ vs.forEach(v=>v.addEventListener('click',()=>m.paused?play():pause()));
 Promise.all(vs.map(v=>v.readyState>=3?0:new Promise(r=>v.addEventListener('canplay',r,{once:true})))).then(()=>{seek(0);play()});})();
 </script>
 
+<script>
+(()=>{const VQ='?v=m0112';
+document.querySelectorAll('section[data-mm]').forEach(sec=>{const v=sec.querySelector('video'),ctl=sec.querySelector('.ctl'),F=1/(+sec.dataset.fps),stage=sec.querySelector('.stage');
+  const ld=()=>{if(!v.getAttribute('src'))v.src=v.dataset.src+VQ};
+  const go=d=>{ld();v.pause();v.currentTime=Math.min(Math.max(0,v.currentTime+d),(v.duration||999)-0.001)};
+  const b=(t,f,ti)=>{const e=document.createElement('button');e.textContent=t;e.title=ti||t;e.onclick=f;ctl.appendChild(e);return e};
+  b('⏯ Пауза',()=>{ld();v.paused?v.play():v.pause()});b('◀ кадр',()=>go(-F));b('кадр ▶',()=>go(F));b('−1 с',()=>go(-1));b('+1 с',()=>go(1));
+  const sl=b('0,5×',()=>{v.playbackRate=v.playbackRate===1?0.5:1;sl.setAttribute('aria-pressed',v.playbackRate!==1)});
+  b('⛶ Во весь экран',()=>{ld();(stage.requestFullscreen||stage.webkitRequestFullscreen||v.webkitEnterFullscreen).call(stage.requestFullscreen?stage:v)});
+  const tm=document.createElement('span');tm.className='t';ctl.appendChild(tm);
+  v.addEventListener('timeupdate',()=>{tm.textContent=v.currentTime.toFixed(2)+' / '+(v.duration||0).toFixed(2)+' с · кадр '+Math.round(v.currentTime/F)});
+  v.addEventListener('click',()=>{ld();v.paused?v.play():v.pause()});
+  if(sec.hasAttribute('data-typ'))sec.querySelector('.seg').addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;
+    x.parentNode.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y===x));const t=v.currentTime,p=!v.paused;
+    v.dataset.src='v/master/Bashnya_532x880_30s_'+x.dataset.v+'.mp4';v.src=v.dataset.src+VQ;v.addEventListener('loadedmetadata',()=>{v.currentTime=t;if(p)v.play().catch(()=>{})},{once:true});});
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.getAttribute('src'))v.src=v.dataset.src+VQ;v.play().catch(()=>{})}else if(!v.paused)v.pause()}),{rootMargin:'150px 0px',threshold:0.01});
+document.querySelectorAll('section[data-mm] video').forEach(v=>io.observe(v));})();
+</script>
 <p style="margin:28px 0 0;text-align:center;color:#5d635b;font-size:12px;letter-spacing:.04em">GeoHax</p>
 </main>
 <script>
